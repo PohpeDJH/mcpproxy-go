@@ -198,6 +198,12 @@ See [Configuration](https://docs.mcpproxy.app/configuration/config-file/) and [U
 
 📖 **[Complete Setup Guide](docs/setup.md)** - Detailed instructions for Cursor, VS Code, Claude Desktop, and Goose
 
+### Claude Desktop Integration
+
+For local JSON configuration, connect Claude Desktop to your running MCPProxy with the built-in `mcpproxy stdio` bridge. Use the absolute path to your `mcpproxy` executable in `claude_desktop_config.json` and pass `["stdio"]` as its `args`.
+
+Follow the [Claude Desktop setup guide](docs/setup.md#option-a-free-plan--json-configuration) for config paths and a complete example. The guide also covers `mcp-remote` for older builds and the [HTTPS setup](docs/setup.md#quick-https-setup) for clients using that bridge.
+
 ## Add proxy to Cursor
 
 ### One-click install into Cursor IDE
@@ -311,45 +317,6 @@ mcpproxy trust-cert
 **3. Use HTTPS URLs**:
 - MCP endpoint: `https://localhost:8080/mcp`
 - Web UI: `https://localhost:8080/ui/`
-
-### Claude Desktop Integration
-
-For Claude Desktop, add this to your `claude_desktop_config.json`:
-
-**HTTP (Default - Recommended):**
-```json
-{
-  "mcpServers": {
-    "mcpproxy": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "http://localhost:8080/mcp"
-      ]
-    }
-  }
-}
-```
-
-**HTTPS (With Certificate Trust):**
-```json
-{
-  "mcpServers": {
-    "mcpproxy": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://localhost:8080/mcp"
-      ],
-      "env": {
-        "NODE_EXTRA_CA_CERTS": "~/.mcpproxy/certs/ca.pem"
-      }
-    }
-  }
-}
-```
 
 ### Certificate Management
 
